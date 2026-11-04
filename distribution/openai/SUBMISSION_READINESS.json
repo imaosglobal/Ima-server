@@ -2,7 +2,7 @@
   "schema": "IMA-OPENAI-SUBMISSION-READINESS-1.0",
   "canonical_identity": "imaosglobal/Ima-kernel",
   "mcp_server": "https://ima-server-1ptk.onrender.com/mcp",
-  "websiteURL": "https://imaosglobal.github.io/Ima-kernel/",
+  "websiteURL": "https://github.com/imaosglobal/Ima-kernel",
   "supportURL": "https://ima-server-1ptk.onrender.com/support",
   "privacyPolicyURL": "https://ima-server-1ptk.onrender.com/privacy",
   "termsOfServiceURL": "https://ima-server-1ptk.onrender.com/terms",
