@@ -1,0 +1,28 @@
+name: IMA Live HTTP Smoke
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "tests/mcp-smoke.mjs"
+      - ".github/workflows/ima-live-http-smoke.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Health endpoint
+        run: curl --fail --silent --show-error https://ima-os-evolving-home-7nu4.vercel.app/health
+      - name: MCP initialize/list/call
+        env:
+          IMA_MCP_URL: https://ima-os-evolving-home-7nu4.vercel.app/mcp
+        run: npm run test:mcp
