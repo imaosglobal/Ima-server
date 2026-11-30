@@ -6,6 +6,8 @@ on:
     paths:
       - "server.js"
       - "mcp.js"
+      - "api/**"
+      - "vercel.json"
       - "package.json"
       - "tests/mcp-smoke.mjs"
       - ".github/workflows/ima-mcp-production-smoke.yml"
@@ -31,10 +33,10 @@ jobs:
 
       - name: Verify production MCP initialize, tools/list and tool calls
         env:
-          IMA_MCP_URL: https://ima-server-1ptk.onrender.com/mcp
+          IMA_MCP_URL: https://ima-os-evolving-home-7nu4.vercel.app/mcp
         run: npm run test:mcp
 
       - name: Record production endpoint metadata
         run: |
-          curl --fail --silent --show-error https://ima-server-1ptk.onrender.com/health
-          printf '\n'
+          curl --fail --silent --show-error https://ima-os-evolving-home-7nu4.vercel.app/health
+          printf '\\n'
